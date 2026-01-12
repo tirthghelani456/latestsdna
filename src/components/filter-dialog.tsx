@@ -1,0 +1,366 @@
+/* eslint-disable no-nested-ternary */
+/* eslint-disable @typescript-eslint/no-loop-func */
+/* eslint-disable guard-for-in */
+/* eslint-disable no-restricted-syntax */
+/* eslint-disable @typescript-eslint/no-unused-expressions */
+/* eslint-disable @typescript-eslint/no-unused-vars */
+/* eslint-disable @typescript-eslint/no-unused-expressions */
+import { Fragment, useEffect, useState } from 'react';
+import type { FC } from 'react';
+import PropTypes from 'prop-types';
+import {
+  Box,
+  Button,
+  Chip,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  Divider,
+  FormControl,
+  IconButton,
+  InputAdornment,
+  Typography
+} from '@material-ui/core';
+import SaveIcon from '@mui/icons-material/Save';
+import { SdInput } from 'src/shared/components/sd-input';
+import { operatorsKey, storageFilterProperties, storageNumberKeys } from 'src/shared/utils/analysis-data';
+import { projectApi } from 'src/api/project';
+import useToast from 'src/hooks/use-toast';
+import { useMounted } from 'src/hooks/use-mounted';
+import { X as XIcon } from '../icons/x';
+import type { Filter } from '../types/filter';
+import { FilterDialogItem } from './filter-dialog-item';
+import { Plus as PlusIcon } from '../icons/plus';
+import { ConfirmationDialog } from './confirmation-dialog';
+
+interface FilterProperty {
+  label: string;
+  name: string;
+  type: string;
+}
+
+interface FilterOperator {
+  label: string;
+  typesAccepted: string[];
+  value: string;
+}
+
+interface FiltersData {
+  operator: FilterOperator;
+  property: FilterProperty;
+  value: string;
+}
+
+interface FilterDialogProps {
+  onApply: (newFilters: Filter[]) => void;
+  onClear: () => void;
+  onClose: () => void;
+  open: boolean;
+  operators: FilterOperator[];
+  properties: FilterProperty[];
+  addFilter?: (index: number) => void;
+  clearFilters?: () => void;
+  filters?: any;
+  handleOperatorChange?: (index: number, selectedOperatorValue: string) => void;
+  handlePropertyChange?: (index: number, selectedOperatorValue: string) => void;
+  handleValueChange?: (index: number, selectedOperatorValue: string) => void;
+  removeFilter?: (index: number) => void;
+  analysisType?: string;
+  getFilteredData?: () => void;
+  setCondition?: (id: string) => void;
+  filterDetail?: any;
+  setFilterDetail?: () => void;
+  setReloadList?: any;
+  setCurrentMode?: (id?: string) => void;
+  setChangesSaved?: (id?: boolean) => void;
+  currentMode?: string;
+  setPayload?: (data?: any) => void;
+  existingNames?: string[];
+}
+
+export const FilterDialog: FC<FilterDialogProps> = (props) => {
+  const mounted = useMounted();
+  const { open, onClose, operators, properties, onApply, onClear, addFilter,
+    clearFilters,
+    existingNames,
+    filters,
+    // editData,
+    // editMode,
+    handleOperatorChange,
+    handlePropertyChange,
+    handleValueChange,
+    setFilterDetail,
+    removeFilter, getFilteredData, setCondition, analysisType, setReloadList, filterDetail, setCurrentMode, setChangesSaved, currentMode, setPayload, ...other } = props;
+  const { Toast, handleOpen: handleToastOpen } = useToast();
+  const parsedFilters = JSON.parse(localStorage.getItem('filters'));
+  const [saveFilterDialog, setSaveFilterDialog] = useState(false);
+  const [filterName, setFilterName] = useState('');
+
+  const handleFiltersClear = (): void => {
+    clearFilters();
+    // onClear?.();
+    // onClose?.();
+  };
+
+  const saveNewFilter = async () => {
+    try {
+      const tempPayload = {
+        filterType: 'dashboard',
+        subFilterType: analysisType,
+        filterName: filterName || filters?.filterName,
+        filterPayload: filters?.filter,
+      };
+      const result = await projectApi.saveNewFilter(tempPayload);
+      if (mounted.current) {
+        setReloadList(true);
+        setPayload({ filterName, id: result.savedFilter._id, filter: filters?.filter });
+        handleToastOpen({
+          status: true,
+          message: result.message
+        });
+        setSaveFilterDialog(false);
+        // onClose();
+      }
+    } catch (err) {
+      handleToastOpen({
+        status: false,
+        message: err?.data?.error
+      });
+    }
+    setFilterName('');
+  };
+
+  const updateFilter = async () => {
+    try {
+      const tempPayload = {
+        filterType: 'dashboard',
+        subFilterType: analysisType,
+        filterName: filterName || filters?.filterName,
+        filterPayload: filters?.filter,
+      };
+      const result = await projectApi.updateFilterDetail(filters?.id, tempPayload);
+      if (mounted.current) {
+        handleToastOpen({
+          status: true,
+          message: result.message
+        });
+        setSaveFilterDialog(false);
+        setChangesSaved(true);
+        onClose();
+      }
+    } catch (err) {
+      handleToastOpen({
+        status: false,
+        message: err?.data?.error
+      });
+    }
+  };
+
+  const applyFilters = (isUpdate = false) => {
+    setCurrentMode('active');
+    if (isUpdate) {
+      updateFilter();
+    }
+    getFilteredData();
+    onClose();
+  };
+
+  return (
+    <>
+      <Toast />
+      <Dialog
+        onClose={onClose}
+        open={open}
+        PaperProps={{
+          sx: {
+            maxWidth: 980,
+            width: '100%'
+          }
+        }}
+        {...other}
+      >
+        <DialogTitle
+          sx={{
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            display: 'flex'
+          }}
+        >
+          <Box display="flex" alignItems="center">
+            <Typography
+              color="textPrimary"
+              variant="inherit"
+              sx={{ mr: 2 }}
+            >
+              {filters?.filterName || 'Filter'}
+            </Typography>
+            {/* {
+              filters?.filterName && (
+                <Button
+                  color="primary"
+                  size="small"
+                  startIcon={<SaveIcon />}
+                  sx={{ mr: 2, ml: 2 }}
+                  variant="outlined"
+                  onClick={() => updateFilter()}
+                >
+                  Save
+                </Button>
+              )
+            } */}
+            <Button
+              color="primary"
+              size="small"
+              startIcon={<SaveIcon />}
+              variant="outlined"
+              onClick={() => setSaveFilterDialog(true)}
+            >
+              Save as New Filter
+            </Button>
+          </Box>
+          <Box display="flex">
+
+            <IconButton
+              onClick={onClose}
+              size="small"
+            >
+              <XIcon
+                fontSize="small"
+                sx={{ color: 'text.primary' }}
+              />
+            </IconButton>
+          </Box>
+
+        </DialogTitle>
+        <DialogContent>
+          <Box border="2px solid rgba(255,255,255,0.2)" borderRadius="5px" margin="10px" padding="20px">
+
+            {filters?.filter?.length && filters?.filter.map((filter, index) => (
+              // eslint-disable-next-line react/no-array-index-key
+              <Fragment key={index}>
+                <FilterDialogItem
+                  filter={filter}
+                  // filter={editMode ? editData : filter}
+                  index={index}
+                  // onAddFilter={addFilter}
+                  onRemoveFilter={removeFilter}
+                  onOperatorChange={handleOperatorChange}
+                  onPropertyChange={handlePropertyChange}
+                  onValueChange={handleValueChange}
+                  operators={operators}
+                  properties={properties}
+                />
+              </Fragment>
+            ))}
+          </Box>
+        </DialogContent>
+        <ConfirmationDialog
+          message="Save currently set filter settings"
+          onCancel={() => {
+            setSaveFilterDialog(false);
+            setFilterName('');
+          }}
+          disabled={false}
+          onConfirm={() => { filterName?.length > 0 && filterName?.match(/^[a-zA-Z0-9\s-_]+$/) && (!existingNames?.includes(filterName.trim())) && saveNewFilter(); }}
+          open={saveFilterDialog}
+          cancelText="Cancel"
+          confirmText="Confirm"
+          cancelBtnColor="primary"
+          cancelVariant="text"
+          confirmBtncolor="primary"
+          confirmVariant="contained"
+          title="Save As New Filter"
+          extensionField={(
+            <FormControl fullWidth variant="outlined" sx={{ mt: 2.5 }}>
+              <SdInput
+                variant="outlined"
+                value={filterName}
+                onChange={(e) => setFilterName(e.target.value)}
+                size="small"
+                error={saveFilterDialog && (filterName?.length === 0 || !filterName.match(/^[a-zA-Z0-9\s-_]+$/) || (existingNames?.includes(filterName.trim())))}
+                helperText={(saveFilterDialog && filterName?.length === 0) ? 'Filter is required' : (existingNames?.includes(filterName.trim())) ? 'This name already exists' : (saveFilterDialog && !filterName.match(/^[a-zA-Z0-9\s-_]+$/) && 'Name Error')}
+              />
+            </FormControl>
+          )}
+        />
+        <DialogActions style={{ justifyContent: 'space-between' }}>
+          <Box display="flex" alignItems="center">
+            <Button
+              color="primary"
+              onClick={() => {
+                handleFiltersClear();
+                // setFilterDetail();
+              }}
+              variant="text"
+              sx={{ mr: 2 }}
+            >
+              Reset
+            </Button>
+            <Button
+              color="primary"
+              onClick={() => addFilter(filters?.filter?.length + 1)}
+              size="small"
+              startIcon={<PlusIcon />}
+              variant="outlined"
+              sx={{ mr: 2 }}
+            >
+              Add Dimension
+            </Button>
+
+          </Box>
+          <Button
+            color="primary"
+            onClick={() => {
+              applyFilters(filters?.filterName?.length > 0);
+            }}
+            variant="contained"
+          >
+            {filters?.filterName?.length > 0 ? 'Save and Apply' : 'Apply'}
+          </Button>
+          {/* {
+            !['probe', 'duplicate', 'storage'].includes(analysisType) && (
+              <Button
+                color="primary"
+                onClick={() => {
+                  onClose();
+                }}
+                variant="contained"
+              >
+                Ok
+              </Button>
+            )
+          } */}
+
+        </DialogActions>
+      </Dialog>
+    </>
+  );
+};
+
+FilterDialog.propTypes = {
+  onApply: PropTypes.func,
+  onClear: PropTypes.func,
+  onClose: PropTypes.func,
+  open: PropTypes.bool,
+  operators: PropTypes.array.isRequired,
+  properties: PropTypes.array.isRequired,
+  addFilter: PropTypes.func,
+  clearFilters: PropTypes.func,
+  filters: PropTypes.array,
+  handleOperatorChange: PropTypes.func,
+  handlePropertyChange: PropTypes.func,
+  handleValueChange: PropTypes.func,
+  removeFilter: PropTypes.func,
+  analysisType: PropTypes.string,
+  getFilteredData: PropTypes.func,
+  setCondition: PropTypes.func,
+  filterDetail: PropTypes.any,
+  setFilterDetail: PropTypes.func,
+  setReloadList: PropTypes.bool,
+  setCurrentMode: PropTypes.func,
+  setChangesSaved: PropTypes.func,
+  currentMode: PropTypes.string,
+  setPayload: PropTypes.func,
+  existingNames: PropTypes.array
+};

@@ -1,0 +1,183 @@
+{
+    "DNARESULT": {
+        "_attributes": {
+            "Success": "1"
+        },
+        "ARCHIVEINFO": {
+            "_attributes": {
+                "type": "SNAPSHOT",
+                "nexissync": "false",
+                "projecttypeid": "36",
+                "shared": "false",
+                "avidproject": "false",
+                "avidmedia": "false",
+                "sharedirdown": "false",
+                "advmedia": "false",
+                "advproj": "false",
+                "targettype": "DISK",
+                "usetapepool": "false",
+                "isquarantine": "false",
+                "isdeletionprojecttype": "false",
+                "iscloudsource": "false",
+                "usevolumesynconly": "false",
+                "useremotesynconly": "false",
+                "useindexonly": "false",
+                "useremotesource": "false",
+                "frameioproj": "false",
+                "cloudindexproj": "false",
+                "cloudsourceproj": "false",
+                "mediacentralmam": "false",
+                "mediacentralpam": "false",
+                "apiproj": "false",
+                "objmigrationproj": "false",
+                "changetierproj": "false",
+                "hassourceproject": "false",
+                "hasticketedarchiveproject": "false",
+                "mediaformat": "",
+                "isfilesystemprobeproject": "false"
+            },
+            "DESC": {
+                "_text": "LEO-API"
+            },
+            "REMOTECLOUDVENDOR": {},
+            "REMOTECLOUDPATH": {},
+            "DISKSOURCEPATH": {},
+            "SOURCEOBJECTVENDORNAME": {},
+            "JOBINFO": [
+                {
+                    "_attributes": {
+                        "type": "NORMAL",
+                        "cleardetailsenabled": "false",
+                        "enabled": "1"
+                    },
+                    "JOB": {
+                        "_attributes": {
+                            "id": "257",
+                            "guid": "CE762D27-2DD4-EDCC-CDE7-04C88419C127"
+                        },
+                        "_cdata": "Store - LEO-API"
+                    },
+                    "ARCHIVECLIENT": {
+                        "_attributes": {
+                            "os": "UNIX",
+                            "proxy": "2",
+                            "id": "B8BB6BD0-4941-D955-086E-982BE06A28E3"
+                        },
+                        "_cdata": "00-DNASERVER"
+                    },
+                    "ARCHIVESERVER": {
+                        "_attributes": {
+                            "os": "UNIX",
+                            "proxy": "2",
+                            "id": "B8BB6BD0-4941-D955-086E-982BE06A28E3"
+                        },
+                        "_cdata": "00-DNASERVER"
+                    },
+                    "CUSTOMMETA": {
+                        "_cdata": "false"
+                    },
+                    "STRIPPATH": {
+                        "_cdata": "false"
+                    },
+                    "CUSTOMLABEL": {},
+                    "KEEPTOP": {
+                        "_cdata": "false"
+                    },
+                    "ISAUTOMATED": {
+                        "_cdata": "false"
+                    },
+                    "CARDTYPE": {},
+                    "AUTOVERIFY": {
+                        "_cdata": "false"
+                    },
+                    "RUNCOSTANALYSIS": {
+                        "_cdata": "false"
+                    },
+                    "DELETIONCHECKSETTING": {
+                        "_cdata": "false"
+                    },
+                    "DIRDEPTH": {
+                        "_cdata": "0"
+                    },
+                    "NUMWORKERS": {
+                        "_cdata": "0"
+                    }
+                },
+                {
+                    "_attributes": {
+                        "type": "ARCHIVERESTORE",
+                        "cleardetailsenabled": "false",
+                        "enabled": "1"
+                    },
+                    "JOB": {
+                        "_attributes": {
+                            "id": "256",
+                            "guid": "10B1D5C7-A82E-1EE2-2ECE-C50605E1FF9A"
+                        },
+                        "_cdata": "Retrieve - LEO-API"
+                    },
+                    "ARCHIVECLIENT": {
+                        "_attributes": {
+                            "os": "UNIX",
+                            "proxy": "2",
+                            "id": "B8BB6BD0-4941-D955-086E-982BE06A28E3"
+                        },
+                        "_cdata": "00-DNASERVER"
+                    },
+                    "ARCHIVESERVER": {
+                        "_attributes": {
+                            "os": "UNIX",
+                            "proxy": "2",
+                            "id": "B8BB6BD0-4941-D955-086E-982BE06A28E3"
+                        },
+                        "_cdata": "00-DNASERVER"
+                    },
+                    "CUSTOMMETA": {
+                        "_cdata": "false"
+                    },
+                    "STRIPPATH": {
+                        "_cdata": "false"
+                    },
+                    "CUSTOMLABEL": {},
+                    "KEEPTOP": {
+                        "_cdata": "false"
+                    },
+                    "ISAUTOMATED": {
+                        "_cdata": "false"
+                    },
+                    "CARDTYPE": {},
+                    "AUTOVERIFY": {
+                        "_cdata": "false"
+                    },
+                    "RUNCOSTANALYSIS": {
+                        "_cdata": "false"
+                    },
+                    "DELETIONCHECKSETTING": {
+                        "_cdata": "false"
+                    },
+                    "DIRDEPTH": {
+                        "_cdata": "0"
+                    },
+                    "NUMWORKERS": {
+                        "_cdata": "0"
+                    }
+                }
+            ]
+        }
+    },
+    "folders": [
+        {
+            "id": 85,
+            "last_change_date": "2022-06-07T21:35:45.000Z",
+            "last_change_user": "USER",
+            "flags": 1,
+            "enabled": 1,
+            "fk_job_id": 257,
+            "frameio_path_info": "",
+            "path": "/Volumes/sync-source-CDM/ws-sync-1-CDM/RED footage",
+            "status_code": -1,
+            "status_message": "",
+            "type": "DIR"
+        }
+    ]
+}

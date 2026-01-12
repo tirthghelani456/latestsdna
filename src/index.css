@@ -1,0 +1,471 @@
+body,
+html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Roboto', sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* width */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: #1b1b23;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #32487f;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #7B61FF;
+}
+.rowHighlighted{
+  background-color: 'red';
+}
+
+.highlight{
+  /* background: #555e009d; */
+  /* background: #5e38009d; */
+  /* background: #feae0056; */
+  /* background: #805028; */
+  background: #4B3E91;
+  /* color: black; */
+}
+
+.dot-pulse {
+  position: relative;
+  left: -9999px;
+  width: 10px;
+  height: 10px;
+  border-radius: 5px;
+  background-color: #9880ff;
+  color: #9880ff;
+  box-shadow: 9999px 0 0 -5px;
+  animation: dot-pulse 1.5s infinite linear;
+  animation-delay: 0.25s;
+}
+.dot-pulse::before, .dot-pulse::after {
+  content: "";
+  display: inline-block;
+  position: absolute;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 5px;
+  background-color: #9880ff;
+  color: #9880ff;
+}
+.dot-pulse::before {
+  margin: '100px';
+  box-shadow: 9984px 0 0 -5px;
+  animation: dot-pulse-before 1.5s infinite linear;
+  animation-delay: 0s;
+}
+.dot-pulse::after {
+  box-shadow: 10014px 0 0 -5px;
+  animation: dot-pulse-after 1.5s infinite linear;
+  animation-delay: 0.5s;
+}
+
+@keyframes dot-pulse-before {
+  0% {
+    box-shadow: 9984px 0 0 -5px;
+  }
+  30% {
+    box-shadow: 9984px 0 0 2px;
+  }
+  60%, 100% {
+    box-shadow: 9984px 0 0 -5px;
+  }
+}
+@keyframes dot-pulse {
+  0% {
+    box-shadow: 9999px 0 0 -5px;
+  }
+  30% {
+    box-shadow: 9999px 0 0 2px;
+  }
+  60%, 100% {
+    box-shadow: 9999px 0 0 -5px;
+  }
+}
+@keyframes dot-pulse-after {
+  0% {
+    box-shadow: 10014px 0 0 -5px;
+  }
+  30% {
+    box-shadow: 10014px 0 0 2px;
+  }
+  60%, 100% {
+    box-shadow: 10014px 0 0 -5px;
+  }
+}
+
+@keyframes bgcolorchange {
+  0% {
+    color: #2d2a5b;
+  }
+
+  50% {
+    background-color: #2d2a5b;
+  }
+}
+
+.rotate {
+  position: absolute;
+  animation: rotate 1s linear;
+}
+
+.rotateInfinite{
+  position: absolute;
+  animation: rotate 2s infinite linear;
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotateY(0deg);
+  }
+  50% {
+    transform: rotateY(180deg);
+  }
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+
+.flicker-border {
+  animation: flicker 0.5s infinite alternate;
+}
+
+@keyframes flicker {
+  0% {
+    border: none;
+  }
+  100% {
+    outline: 2px solid rgb(217, 130, 43);
+  }
+}
+
+.user-guide-dialog-open {
+    animation: 1s slide forwards;
+  }
+
+  @keyframes slide {
+    from {
+      margin-right: 32px;
+    }
+    to {
+      margin-right: 30%;
+    }
+  }
+
+.user-guide-dialog-close {
+    animation: 1s slideout forwards;
+  }
+
+  @keyframes slideout {
+    from {
+      margin-right: 30%;
+    }
+    to {
+      margin-right: 32px;
+    }
+  }
+  
+  .fade-in {
+    animation: 0.5s fadeIn forwards;
+  }
+  
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  .fade-out {
+    animation: 0.5s fadeOut forwards;
+  }
+  
+  @keyframes fadeOut {
+    0% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  
+  .MuiTooltip-popper[data-popper-placement*="bottom-start"] .MuiTooltip-tooltip {
+    margin-top: 6px;
+}
+
+.custom-tooltip-popper[data-popper-placement*="bottom"] .MuiTooltip-tooltip {
+  margin-top: 0px !important;
+}
+
+@keyframes blink-animation {
+  0% { background-color: transparent; }
+  50% { background-color: #392772; }
+  100% { background-color: transparent; }
+}
+
+.blink {
+  animation: blink-animation 1s infinite;
+}
+
+.custom-cell {
+  font-size: 13px !important;
+  font-weight: 400 !important;
+}
+
+/* video.js css */
+/* YouTube-style chapter segments overlay */
+.vjs-chapters-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Individual chapter segment */
+.vjs-chapter-segment {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.3);
+  border-right: 2px solid rgba(0, 0, 0, 0.5);
+  overflow: visible;
+  --fill-width: 0%;
+  pointer-events: all;
+  cursor: pointer;
+}
+
+/* Chapter segment fill (watched portion) */
+.vjs-chapter-segment::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--fill-width);
+  height: 100%;
+  background: linear-gradient(90deg, #ff0000, #ff4444);
+  transition: width 0.1s linear;
+  pointer-events: none;
+}
+
+/* Remove the last border */
+.vjs-chapter-segment:last-child {
+  border-right: none;
+}
+
+/* Hover effect on segments */
+.vjs-chapter-segment:hover {
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+/* NEW: Dynamic tooltip element that follows mouse */
+.vjs-chapter-tooltip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.9);
+  color: white;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 10000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  display: none;
+}
+
+/* Hide default ::after tooltip */
+.vjs-chapter-segment::after {
+  display: none !important;
+}
+
+/* HIDE VIDEO.JS DEFAULT TIME TOOLTIP when chapters present */
+.vjs-progress-control:has(.vjs-chapters-overlay) .vjs-mouse-display {
+  display: none !important;
+}
+
+/* Make sure the play progress bar stays on top but doesn't block hover */
+.vjs-play-progress {
+  z-index: 2 !important;
+  pointer-events: none;
+}
+
+/* Make sure seekbar allows hover events */
+.vjs-progress-control .vjs-progress-holder {
+  position: relative;
+  overflow: visible !important;
+}
+
+.vjs-progress-control .vjs-mouse-display {
+  z-index: 3 !important;
+}
+
+/* Ensure progress control doesn't clip tooltips */
+.vjs-progress-control {
+  overflow: visible !important;
+}
+
+/* Chapter list styling */
+.chapter-list {
+  margin-top: 30px;
+}
+
+.chapter-item {
+  user-select: none;
+}
+
+.chapter-item:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.chapter-item:active {
+  transform: scale(0.98);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .vjs-chapter-tooltip {
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+
+  .chapter-item {
+    padding: 8px 10px !important;
+    font-size: 13px !important;
+  }
+
+  .chapter-time {
+    min-width: 40px !important;
+    font-size: 12px !important;
+  }
+}
+.static-banner {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  background: #e57a1b;
+  /* background: #1a73e8; */
+  color: white;
+  padding: 10px;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 30px;
+}
+
+.vjs-custom-overlays {
+  position: absolute;
+  inset: 0;
+  pointer-events: none; /* allow clicks through */
+  z-index: 10;
+}
+
+.vjs-overlay {
+  position: absolute;
+  background: rgba(255, 0, 0, 0.75);
+  color: #fff;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+/* Match your red boxes */
+.vjs-overlay.top-left {
+  top: 12px;
+  left: 12px;
+}
+
+.vjs-overlay.top-right {
+  top: 12px;
+  right: 12px;
+}
+
+.vjs-overlay.bottom-left {
+  bottom: 60px; /* above controls */
+  left: 12px;
+}
+
+.vjs-overlay.bottom-right {
+  bottom: 60px;
+  right: 12px;
+}
+
+
+.vjs-bounding-box {
+  position: absolute;
+  border: 2px solid #00ff00;
+  box-sizing: border-box;
+  pointer-events: none;
+  z-index: 9;
+  background: rgba(0, 255, 0, 0.15);
+}
+
+
+.timeline-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.timeline-segment {
+  position: absolute;
+  height: 100%;
+  background: #1976d2;
+  border-radius: 4px;
+}
+
+.timeline-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.timeline-bar {
+  position: relative;
+  flex: 1;
+  height: 6px;
+  background: #e0e0e0;
+  border-radius: 4px;
+}
+
+
+.timeline-arrow {
+  padding: 4px;
+  font-size: 14px;
+}
+
+.timeline-time {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.timeline-nav {
+  font-size: 18px;
+  padding: 4px 8px;
+}

@@ -1,0 +1,8 @@
+import { createSvgIcon } from '@material-ui/core/utils';
+
+export const StartJob = createSvgIcon(
+  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M6 3.75V14.25L14.25 9L6 3.75Z" fill="white" />
+  </svg>,
+  'StartJob'
+);
